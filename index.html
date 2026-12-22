@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wrap &amp; Wonder — Thoughtful Curated Gifts</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff8f6',
+              100: '#fdece6',
+              200: '#f9d5c8',
+              300: '#f2b29c',
+              400: '#e88263',
+              500: '#db5f3c',
+              600: '#c24727',
+              700: '#a1371f',
+              800: '#84301f',
+              900: '#6e2a1d',
+            },
+            pine: {
+              700: '#1f4e3d',
+              800: '#193f31',
+              900: '#132f25',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f9fafb;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9ca3af;
+    }
+    /* Toast animation */
+    @keyframes slideUp {
+      from { transform: translate(-50%, 24px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-animate {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#faf8f5] text-stone-800 font-sans antialiased overflow-x-hidden">
+
+  <!-- Announcement Bar -->
+  <div class="bg-pine-800 text-amber-50 text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+    🎁 Free festive gift wrapping &amp; complimentary handwritten card on orders over $50!
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+        
+        <!-- Logo -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <!-- Gift Icon SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 12 20 22 4 22 4 12"></polyline>
+              <rect x="2" y="7" width="20" height="5"></rect>
+              <line x1="12" y1="22" x2="12" y2="7"></line>
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-serif text-xl sm:text-2xl font-bold text-stone-900 tracking-tight block">Wrap &amp; Wonder</span>
+            <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-brand-600 font-semibold">Curated Gift Studio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-600">
+          <a href="#shop" class="hover:text-brand-600 transition-colors">Shop All</a>
+          <a href="#shop" onclick="setCategory('Personalized')" class="hover:text-brand-600 transition-colors">Personalized</a>
+          <a href="#shop" onclick="setCategory('Gourmet')" class="hover:text-brand-600 transition-colors">Gourmet</a>
+          <a href="#shop" onclick="setCategory('Wellness')" class="hover:text-brand-600 transition-colors">Wellness</a>
+          <a href="#perks" class="hover:text-brand-600 transition-colors">Gift Concierge</a>
+        </nav>
+
+        <!-- Search & Cart -->
+        <div class="flex items-center gap-3 flex-1 lg:flex-none justify-end">
+          <!-- Search Bar (Desktop/Tablet) -->
+          <div class="relative hidden sm:block w-full max-w-[240px] md:max-w-[280px]">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search thoughtful gifts..."
+              class="w-full pl-10 pr-4 py-2 text-sm bg-stone-100 border border-transparent focus:border-brand-300 focus:bg-white rounded-full outline-none transition-all placeholder:text-stone-400"
+            />
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+
+          <!-- Cart Button -->
+          <button
+            id="cartToggleBtn"
+            onclick="toggleCart(true)"
+            aria-label="Open shopping cart"
+            class="relative p-2.5 sm:px-4 sm:py-2.5 bg-pine-800 hover:bg-pine-900 text-white rounded-full flex items-center gap-2 transition-all shadow-sm hover:shadow active:scale-95"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="hidden sm:inline text-sm font-medium">Cart</span>
+            <span
+              id="cartBadge"
+              class="min-w-[20px] h-5 px-1.5 rounded-full bg-brand-500 text-white text-xs font-bold flex items-center justify-center transition-transform"
+            >0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="sm:hidden pb-3">
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="mobileSearchInput"
+            placeholder="Search candles, mugs, chocolates..."
+            class="w-full pl-10 pr-4 py-2 text-sm bg-stone-100 border border-transparent focus:border-brand-300 focus:bg-white rounded-full outline-none transition-all placeholder:text-stone-400"
+          />
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-[#fff5ef] to-amber-50/70 border-b border-stone-200/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Hero Text -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-brand-200 text-brand-700 text-xs font-semibold tracking-wide shadow-sm">
+            <span>✨</span> Festive Collection 2026
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-[1.12] tracking-tight">
+            Unwrap Joy with <span class="text-brand-600 italic">Thoughtful</span> Gifts
+          </h1>
+          <p class="text-stone-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Discover handcrafted keepsakes, artisan treats, cozy home treasures, and personalized wonders—beautifully wrapped and ready to make someone's day unforgettable.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#shop" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-600/20 transition-all hover:-translate-y-0.5 text-center">
+              Shop the Collection
+            </a>
+            <a href="#perks" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white hover:bg-stone-50 text-stone-800 border border-stone-300 font-semibold transition-all text-center">
+              How Wrapping Works
+            </a>
+          </div>
+          <!-- Mini Trust Stats -->
+          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-stone-500">
+            <span class="flex items-center gap-1.5"><span class="text-amber-500">★★★★★</span> 4.9/5 Happy Gifters</span>
+            <span>•</span>
+            <span>🎀 Free Satin Ribbon Wrap</span>
+            <span>•</span>
+            <span>🚚 Same-Day Dispatch</span>
+          </div>
+        </div>
+
+        <!-- Hero Visual Collage -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] sm:aspect-[16/11] bg-stone-200">
+            <img
+              src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x650/fdece6/c24727?text=Wrap+%26+Wonder+Gifts';"
+              alt="Beautifully wrapped festive gift boxes with warm ribbons"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
+            <!-- Floating Badge -->
+            <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl shadow-lg flex items-center gap-3.5 max-w-xs">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">
+                💌
+              </div>
+              <div>
+                <p class="text-sm font-bold text-stone-900">Complimentary Gift Note</p>
+                <p class="text-xs text-stone-500">Add a personal message at checkout</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Shop Section -->
+  <main id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    
+    <!-- Section Header & Sort -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Curated Gift Picks</h2>
+        <p class="text-stone-500 mt-1 text-sm sm:text-base">Handpicked presents for birthdays, anniversaries, holidays, and just-because moments.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <label for="sortSelect" class="text-xs sm:text-sm text-stone-500 font-medium">Sort by:</label>
+        <select
+          id="sortSelect"
+          onchange="renderProducts()"
+          class="text-sm bg-white border border-stone-200 rounded-xl px-3.5 py-2 outline-none focus:border-brand-400 cursor-pointer font-medium text-stone-700 shadow-sm"
+        >
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating-desc">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="categoryFilters" class="flex items-center gap-2.5 overflow-x-auto pb-3 mb-8 no-scrollbar">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Active Results Count -->
+    <div class="flex items-center justify-between mb-6 text-xs sm:text-sm text-stone-500">
+      <span id="resultsCount">Showing all gifts</span>
+      <button id="clearFiltersBtn" onclick="resetFilters()" class="hidden text-brand-600 hover:underline font-medium">Clear filters</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-20 px-4 bg-white rounded-3xl border border-stone-200 border-dashed">
+      <div class="text-5xl mb-3">🎁</div>
+      <h3 class="text-xl font-serif font-bold text-stone-800">No gifts found</h3>
+      <p class="text-stone-500 mt-1 text-sm max-w-md mx-auto">We couldn't find any gifts matching your search or category. Try clearing your filters to browse all treasures.</p>
+      <button onclick="resetFilters()" class="mt-5 px-6 py-2.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">
+        Show All Gifts
+      </button>
+    </div>
+  </main>
+
+  <!-- Gifting Perks Banner -->
+  <section id="perks" class="bg-white border-y border-stone-200/80 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl shrink-0">🎀</div>
+          <div>
+            <h3 class="font-bold text-stone-900">Signature Gift Wrap</h3>
+            <p class="text-sm text-stone-500 mt-1">Textured kraft paper, satin ribbons, and botanical seals on every box.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl shrink-0">✍️</div>
+          <div>
+            <h3 class="font-bold text-stone-900">Handwritten Notes</h3>
+            <p class="text-sm text-stone-500 mt-1">We pen your personal message on heavy cotton cardstock at no extra cost.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-pine-700 flex items-center justify-center text-2xl shrink-0">🚚</div>
+          <div>
+            <h3 class="font-bold text-stone-900">Fast, Safe Delivery</h3>
+            <p class="text-sm text-stone-500 mt-1">No prices shown on packing slips—ready to send straight to their door.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl shrink-0">💝</div>
+          <div>
+            <h3 class="font-bold text-stone-900">100% Smile Promise</h3>
+            <p class="text-sm text-stone-500 mt-1">Easy 30-day exchanges and dedicated support if anything isn't perfect.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-pine-900 text-stone-300 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-pine-700/70">
+        <div>
+          <span class="font-serif text-2xl font-bold text-white">Wrap &amp; Wonder</span>
+          <p class="text-sm text-stone-400 mt-3 max-w-xs leading-relaxed">
+            Making thoughtful gifting effortless, memorable, and beautifully wrapped for every celebration.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#shop" onclick="setCategory('All')" class="hover:text-white transition-colors">Shop All Gifts</a></li>
+            <li><a href="#shop" onclick="setCategory('Personalized')" class="hover:text-white transition-colors">Personalized Keepsakes</a></li>
+            <li><a href="#shop" onclick="setCategory('Gourmet')" class="hover:text-white transition-colors">Gourmet Baskets</a></li>
+            <li><a href="#shop" onclick="setCategory('Tech Gifts')" class="hover:text-white transition-colors">Tech Gifts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Gift Reminder Club</h4>
+          <p class="text-sm text-stone-400 mb-3">Get 10% off your first gift order plus holiday previews.</p>
+          <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+            <input
+              type="email"
+              required
+              placeholder="you@example.com"
+              class="flex-1 px-4 py-2 rounded-full bg-pine-800 border border-pine-700 text-sm text-white placeholder:text-stone-400 outline-none focus:border-brand-400"
+            />
+            <button type="submit" class="px-5 py-2 rounded-full bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition-colors">
+              Join
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="pt-6 text-center text-xs text-stone-400">
+        &copy; 2026 Wrap &amp; Wonder Gift Studio. Crafted with care for every celebration.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Drawer Overlay -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <!-- Sliding Shopping Cart Drawer -->
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+    aria-label="Shopping Cart"
+  >
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-stone-200 flex items-center justify-between bg-[#faf8f5]">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xl">🛍️</span>
+        <h2 class="font-serif text-xl font-bold text-stone-900">Your Gift Bag</h2>
+        <span id="drawerItemCount" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-100 text-brand-700">0 items</span>
+      </div>
+      <button onclick="toggleCart(false)" aria-label="Close cart" class="p-2 rounded-full hover:bg-stone-200 text-stone-600 transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free Wrap Progress Bar -->
+    <div id="freeWrapBar" class="px-6 py-3 bg-emerald-50 border-b border-emerald-100 text-xs text-pine-800">
+      <div class="flex justify-between mb-1.5 font-medium">
+        <span id="freeWrapText">Add $50.00 more for free festive wrapping!</span>
+        <span id="freeWrapPct">0%</span>
+      </div>
+      <div class="w-full h-1.5 bg-emerald-200/70 rounded-full overflow-hidden">
+        <div id="freeWrapFill" class="h-full bg-pine-700 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items Scroll Area -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div id="cartFooter" class="p-6 border-t border-stone-200 bg-[#faf8f5] space-y-4">
+      <!-- Gift Message Option inside Cart -->
+      <div>
+        <label class="flex items-center gap-2 text-sm font-semibold text-stone-800 cursor-pointer select-none">
+          <input type="checkbox" id="giftNoteToggle" onchange="toggleGiftNoteInput()" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 accent-brand-600" />
+          <span>💌 Add a complimentary handwritten gift note</span>
+        </label>
+        <div id="giftNoteWrapper" class="hidden mt-2.5">
+          <textarea
+            id="giftMessageInput"
+            rows="2"
+            maxlength="200"
+            placeholder="Write your heartfelt message here (max 200 chars)..."
+            class="w-full px-3.5 py-2.5 text-sm bg-white border border-stone-300 rounded-xl outline-none focus:border-brand-500 resize-none"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Subtotal -->
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-stone-600">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="font-semibold text-stone-900">$0.00</span>
+        </div>
+        <div class="flex justify-between text-stone-600">
+          <span>Festive Gift Wrap</span>
+          <span id="cartWrapCost" class="font-medium text-pine-700">Free</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-stone-900 pt-2 border-t border-stone-200">
+          <span>Estimated Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+      </div>
+
+      <button
+        onclick="openCheckoutModal()"
+        class="w-full py-3.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-600/20 transition-all active:scale-[0.98]"
+      >
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto relative">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-5 border-b border-stone-200 flex items-center justify-between sticky top-0 bg-white z-10 rounded-t-3xl">
+        <h3 class="font-serif text-2xl font-bold text-stone-900">Complete Your Gift Order</h3>
+        <button onclick="closeCheckoutModal()" aria-label="Close checkout" class="p-2 rounded-full hover:bg-stone-100 text-stone-500">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <form id="checkoutForm" onsubmit="submitOrder(event)" class="p-6 space-y-5">
+        <!-- Mini Order Summary -->
+        <div class="p-4 rounded-2xl bg-[#faf8f5] border border-stone-200/80 space-y-2">
+          <div class="flex justify-between text-sm font-semibold text-stone-800">
+            <span id="checkoutItemSummary">0 items</span>
+            <span id="checkoutTotalSummary" class="text-brand-700">$0.00</span>
+          </div>
+          <p id="checkoutNotePreview" class="hidden text-xs text-stone-600 italic border-t border-stone-200 pt-2"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-stone-700 uppercase tracking-wide mb-1.5">Recipient's Full Name *</label>
+            <input type="text" required id="custName" placeholder="e.g., Maya Lin" class="w-full px-4 py-2.5 text-sm rounded-xl border border-stone-300 outline-none focus:border-brand-500" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-stone-700 uppercase tracking-wide mb-1.5">Email for Receipt *</label>
+            <input type="email" required id="custEmail" placeholder="you@example.com" class="w-full px-4 py-2.5 text-sm rounded-xl border border-stone-300 outline-none focus:border-brand-500" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-stone-700 uppercase tracking-wide mb-1.5">Delivery Address *</label>
+            <input type="text" required id="custAddress" placeholder="123 Blossom Lane, Apt 4B" class="w-full px-4 py-2.5 text-sm rounded-xl border border-stone-300 outline-none focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 uppercase tracking-wide mb-1.5">City *</label>
+            <input type="text" required placeholder="Portland" class="w-full px-4 py-2.5 text-sm rounded-xl border border-stone-300 outline-none focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 uppercase tracking-wide mb-1.5">Postal Code *</label>
+            <input type="text" required placeholder="97201" class="w-full px-4 py-2.5 text-sm rounded-xl border border-stone-300 outline-none focus:border-brand-500" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-pine-800 hover:bg-pine-900 text-white font-semibold shadow-lg transition-all active:scale-[0.98]">
+          Place Gift Order
+        </button>
+        <p class="text-[11px] text-center text-stone-400">Demo checkout — no real payment is charged.</p>
+      </form>
+
+      <!-- Order Confirmation View -->
+      <div id="orderConfirmation" class="hidden p-8 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-pine-700 flex items-center justify-center text-3xl">
+          🎉
+        </div>
+        <h4 class="font-serif text-2xl font-bold text-stone-900">Your Gift is Confirmed!</h4>
+        <p class="text-sm text-stone-600 max-w-sm mx-auto leading-relaxed">
+          Thank you for shopping with <strong>Wrap &amp; Wonder</strong>! We're wrapping your order (<span id="orderNumber" class="font-mono font-bold text-stone-900">#WW-1042</span>) with extra love and care.
+        </p>
+        <div id="confirmedNoteBox" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 italic max-w-sm mx-auto"></div>
+        <button onclick="closeCheckoutModal()" class="mt-4 px-8 py-3 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors">
+          Continue Shopping
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div id="toastInner" class="bg-stone-900 text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 toast-animate whitespace-nowrap">
+      <span>✓</span> <span id="toastText">Added to gift bag</span>
+    </div>
+  </div>
+
+  <script>
+    // Curated Gift Product Catalog
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Artisan Soy Candle Trio",
+        category: "Home & Living",
+        price: 38.00,
+        rating: 4.9,
+        reviews: 128,
+        badge: "Bestseller",
+        description: "Hand-poured cedarwood, vanilla bean, and fig candles in frosted amber glass jars.",
+        image: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "Monogrammed Leather Journal",
+        category: "Personalized",
+        price: 44.00,
+        rating: 4.8,
+        reviews: 94,
+        badge: "Custom",
+        description: "Full-grain tan leather notebook with custom gold-foil initials and cream archival paper.",
+        image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: "Belgian Truffle Gift Box",
+        category: "Gourmet",
+        price: 32.00,
+        rating: 5.0,
+        reviews: 215,
+        badge: "Popular",
+        description: "24 assorted dark, milk, and salted caramel handcrafted chocolate truffles.",
+        image: "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: "Botanical Spa Retreat Set",
+        category: "Wellness",
+        price: 54.00,
+        rating: 4.9,
+        reviews: 82,
+        badge: "Self-Care",
+        description: "Eucalyptus bath salts, lavender body oil, shea butter balm, and a linen eye mask.",
+        image: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        name: "Ember-Style Smart Coffee Mug",
+        category: "Tech Gifts",
+        price: 68.00,
+        rating: 4.7,
+        reviews: 63,
+        badge: "New",
+        description: "Temperature-controlled ceramic mug with sleek wireless warming coaster.",
+        image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        name: "Engraved Olive Wood Board",
+        category: "Personalized",
+        price: 49.00,
+        rating: 4.9,
+        reviews: 112,
+        badge: "Custom",
+        description: "Heirloom charcuterie board custom laser-engraved with a family name or date.",
+        image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 7,
+        name: "Matcha Ceremonial Tea Kit",
+        category: "Gourmet",
+        price: 46.00,
+        rating: 4.8,
+        reviews: 74,
+        badge: null,
+        description: "First-harvest Uji matcha, handcrafted bamboo whisk, scoop, and speckled ceramic bowl.",
+        image: "https://images.unsplash.com/photo-1582793988951-9aed5509eb97?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 8,
+        name: "Vintage Wireless Speaker",
+        category: "Tech Gifts",
+        price: 59.00,
+        rating: 4.8,
+        reviews: 109,
+        badge: "Trending",
+        description: "Compact walnut-finish Bluetooth speaker delivering warm, room-filling acoustics.",
+        image: "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    const CATEGORIES = ["All", "Personalized", "Home & Living", "Gourmet", "Wellness", "Tech Gifts"];
+    const FREE_WRAP_THRESHOLD = 50;
+
+    // App State
+    let activeCategory = "All";
+    let searchQuery = "";
+    let cart = [];
+
+    // Initialize Page
+    window.addEventListener("DOMContentLoaded", () => {
+      renderCategories();
+      renderProducts();
+      updateCartUI();
+
+      // Hook up desktop & mobile search inputs
+      const desktopSearch = document.getElementById("searchInput");
+      const mobileSearch = document.getElementById("mobileSearchInput");
+
+      const onSearch = (val) => {
+        searchQuery = val.trim().toLowerCase();
+        if (desktopSearch.value !== val) desktopSearch.value = val;
+        if (mobileSearch.value !== val) mobileSearch.value = val;
+        renderProducts();
+      };
+
+      desktopSearch.addEventListener("input", (e) => onSearch(e.target.value));
+      mobileSearch.addEventListener("input", (e) => onSearch(e.target.value));
+    });
+
+    // Render Category Pills
+    function renderCategories() {
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="setCategory('${cat}')"
+            class="shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all border ${
+              isActive
+                ? "bg-pine-800 text-white border-pine-800 shadow-sm"
+                : "bg-white text-stone-600 border-stone-200 hover:border-brand-300 hover:text-brand-700"
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("mobileSearchInput").value = "";
+      document.getElementById("sortSelect").value = "featured";
+      renderCategories();
+      renderProducts();
+    }
+
+    // Render Product Grid
+    function renderProducts() {
+      const sortValue = document.getElementById("sortSelect").value;
+      const grid = document.getElementById("productGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultsCount = document.getElementById("resultsCount");
+      const clearBtn = document.getElementById("clearFiltersBtn");
+
+      let filtered = PRODUCTS.filter(p => {
+        const matchesCat = activeCategory === "All" || p.category === activeCategory;
+        const matchesSearch =
+          !searchQuery ||
+          p.name.toLowerCase().includes(searchQuery) ||
+          p.description.toLowerCase().includes(searchQuery) ||
+          p.category.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (sortValue === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      if (sortValue === "price-desc") filtered.sort((a, b) => b.price - a.price);
+      if (sortValue === "rating-desc") filtered.sort((a, b) => b.rating - a.rating);
+
+      resultsCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "gift" : "gifts"}${activeCategory !== "All" ? ` in ${activeCategory}` : ""}`;
+      clearBtn.classList.toggle("hidden", activeCategory === "All" && !searchQuery);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered.map(p => `
+        <article class="group bg-white rounded-2xl border border-stone-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+          <!-- Image Container -->
+          <div class="relative aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img
+              src="${p.image}"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x450/fdece6/c24727?text=${encodeURIComponent(p.name)}';"
+              alt="${p.name}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            ${p.badge ? `
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-brand-700 text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                ${p.badge}
+              </span>
+            ` : ""}
+            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-stone-900/75 backdrop-blur-sm text-white text-[11px] font-medium">
+              ${p.category}
+            </span>
+          </div>
+
+          <!-- Details -->
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1 text-xs">
+                <span class="text-amber-500">★</span>
+                <span class="font-semibold text-stone-800">${p.rating.toFixed(1)}</span>
+                <span class="text-stone-400">(${p.reviews})</span>
+              </div>
+              <span class="text-lg font-bold text-pine-800">$${p.price.toFixed(2)}</span>
+            </div>
+
+            <h3 class="font-serif text-lg font-bold text-stone-900 leading-snug mb-1.5 group-hover:text-brand-600 transition-colors">
+              ${p.name}
+            </h3>
+
+            <p class="text-sm text-stone-500 leading-relaxed line-clamp-2 mb-4 flex-1">
+              ${p.description}
+            </p>
+
+            <button
+              onclick="addToCart(${p.id})"
+              class="w-full py-2.5 px-4 rounded-xl bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white border border-brand-200 hover:border-brand-600 font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add to Cart
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Cart Management
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartUI();
+      showToast(`Added "${product.name}" to your gift bag`);
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      // Update badges
+      const badge = document.getElementById("cartBadge");
+      badge.textContent = totalItems;
+      badge.classList.add("scale-125");
+      setTimeout(() => badge.classList.remove("scale-125"), 150);
+
+      document.getElementById("drawerItemCount").textContent = `${totalItems} ${totalItems === 1 ? "item" : "items"}`;
+
+      // Update free wrap progress bar
+      const pct = Math.min(100, Math.round((subtotal / FREE_WRAP_THRESHOLD) * 100));
+      document.getElementById("freeWrapFill").style.width = `${pct}%`;
+      document.getElementById("freeWrapPct").textContent = `${pct}%`;
+      const remaining = Math.max(0, FREE_WRAP_THRESHOLD - subtotal);
+      document.getElementById("freeWrapText").textContent =
+        remaining === 0
+          ? "🎉 You unlocked FREE festive gift wrapping!"
+          : `Add $${remaining.toFixed(2)} more for free festive wrapping!`;
+
+      // Render items
+      const container = document.getElementById("cartItemsContainer");
+      const footer = document.getElementById("cartFooter");
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="text-5xl mb-3">🛍️</div>
+            <h4 class="font-serif text-lg font-bold text-stone-800">Your gift bag is empty</h4>
+            <p class="text-sm text-stone-500 mt-1 max-w-[220px]">Browse our curated gifts and add something special to wrap up.</p>
+            <button onclick="toggleCart(false)" class="mt-5 px-6 py-2 rounded-full bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors">
+              Explore Gifts
+            </button>
+          </div>
+        `;
+        footer.classList.add("hidden");
+        return;
+      }
+
+      footer.classList.remove("hidden");
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-3.5 p-3 rounded-2xl bg-stone-50 border border-stone-200/70">
+          <img
+            src="${item.image}"
+            onerror="this.onerror=null;this.src='https://placehold.co/120x120/fdece6/c24727?text=Gift';"
+            alt="${item.name}"
+            class="w-20 h-20 rounded-xl object-cover shrink-0 bg-stone-200"
+          />
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-semibold text-sm text-stone-900 leading-tight truncate">${item.name}</h4>
+              <button onclick="removeFromCart(${item.id})" aria-label="Remove item" class="text-stone-400 hover:text-rose-600 transition-colors shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6"></path><path d="M14 11v6"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="flex items-center justify-between mt-2">
+              <div class="inline-flex items-center border border-stone-300 rounded-full bg-white">
+                <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-brand-600 font-bold">−</button>
+                <span class="w-7 text-center text-xs font-bold text-stone-900">${item.qty}</span>
+                <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-brand-600 font-bold">+</button>
+              </div>
+              <span class="font-bold text-sm text-pine-800">$${(item.price * item.qty).toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const wrapCost = subtotal >= FREE_WRAP_THRESHOLD ? 0 : 4.95;
+      document.getElementById("cartSubtotal").textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById("cartWrapCost").textContent = wrapCost === 0 ? "Free" : `$${wrapCost.toFixed(2)}`;
+      document.getElementById("cartTotal").textContent = `$${(subtotal + wrapCost).toFixed(2)}`;
+    }
+
+    // Toggle Cart Drawer
+    function toggleCart(open) {
+      const drawer = document.getElementById("cartDrawer");
+      const overlay = document.getElementById("cartOverlay");
+
+      if (open) {
+        overlay.classList.remove("hidden");
+        setTimeout(() => overlay.classList.remove("opacity-0"), 10);
+        drawer.classList.remove("translate-x-full");
+        document.body.style.overflow = "hidden";
+      } else {
+        overlay.classList.add("opacity-0");
+        drawer.classList.add("translate-x-full");
+        setTimeout(() => overlay.classList.add("hidden"), 300);
+        document.body.style.overflow = "";
+      }
+    }
+
+    function toggleGiftNoteInput() {
+      const checked = document.getElementById("giftNoteToggle").checked;
+      document.getElementById("giftNoteWrapper").classList.toggle("hidden", !checked);
+    }
+
+    // Checkout Modal
+    function openCheckoutModal() {
+      if (cart.length === 0) return;
+
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const wrapCost = subtotal >= FREE_WRAP_THRESHOLD ? 0 : 4.95;
+      const giftNote = document.getElementById("giftNoteToggle").checked
+        ? document.getElementById("giftMessageInput").value.trim()
+        : "";
+
+      document.getElementById("checkoutItemSummary").textContent = `${totalItems} ${totalItems === 1 ? "gift item" : "gift items"} (${wrapCost === 0 ? "Free wrap included" : "+$4.95 wrap"})`;
+      document.getElementById("checkoutTotalSummary").textContent = `$${(subtotal + wrapCost).toFixed(2)}`;
+
+      const notePreview = document.getElementById("checkoutNotePreview");
+      if (giftNote) {
+        notePreview.textContent = `💌 Gift Note: "${giftNote}"`;
+        notePreview.classList.remove("hidden");
+      } else {
+        notePreview.classList.add("hidden");
+      }
+
+      document.getElementById("checkoutForm").classList.remove("hidden");
+      document.getElementById("orderConfirmation").classList.add("hidden");
+
+      toggleCart(false);
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const orderNum = `#WW-${Math.floor(1000 + Math.random() * 9000)}`;
+      const giftNote = document.getElementById("giftNoteToggle").checked
+        ? document.getElementById("giftMessageInput").value.trim()
+        : "";
+
+      document.getElementById("orderNumber").textContent = orderNum;
+      const confirmedNoteBox = document.getElementById("confirmedNoteBox");
+      if (giftNote) {
+        confirmedNoteBox.textContent = `We'll handwrite your note: "${giftNote}"`;
+        confirmedNoteBox.classList.remove("hidden");
+      } else {
+        confirmedNoteBox.classList.add("hidden");
+      }
+
+      document.getElementById("checkoutForm").classList.add("hidden");
+      document.getElementById("orderConfirmation").classList.remove("hidden");
+
+      // Clear cart
+      cart = [];
+      document.getElementById("giftNoteToggle").checked = false;
+      document.getElementById("giftMessageInput").value = "";
+      document.getElementById("giftNoteWrapper").classList.add("hidden");
+      document.getElementById("checkoutForm").reset();
+      updateCartUI();
+    }
+
+    // Newsletter Feedback
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast("🎉 Welcome to the Gift Reminder Club! Check your inbox.");
+    }
+
+    // Toast Utility
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add("hidden"), 2600);
+    }
+  </script>
+</body>
+</html>
